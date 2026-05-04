@@ -1,0 +1,26 @@
+services:
+
+    ircserv:
+        build: ./backend/ircserv
+        container_name: irc
+        ports:
+            - 4444:4444
+        networks:
+            - app-networks 
+    bridge:
+        build: ./backend/WebSocket
+        container_name: bridge
+        ports:
+            - 3000:3000
+        networks:
+            - app-networks
+    frontend:
+        build: ./frontend
+        container_name: frontend
+        ports:
+            - 8080:8080
+        networks:
+            - app-networks
+networks:
+    app-networks:
+        driver: bridge

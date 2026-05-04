@@ -21,7 +21,7 @@ int	main(int argc, char *argv[])
 			throw std::runtime_error("./ircserv <port> <password>");
 		server server(Utils::validatePort(argv[1]), argv[2]);
 	}
-	catch(const std::exception& e)
+	catch(const std::exception &e)
 	{
 		std::cerr << e.what() << '\n';
 	}	
